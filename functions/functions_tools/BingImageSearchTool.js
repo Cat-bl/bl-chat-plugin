@@ -110,6 +110,9 @@ export class BingImageSearchTool extends AbstractTool {
                 }
             }
 
+            // 一张图都没有时无法补足，直接返回 null，避免下面的循环在空数组上死循环
+            if (imageUrls.length === 0) return null;
+
             // 如果获取的图片不足count张，通过重复已有图片来补足
             while (imageUrls.length < count) {
                 imageUrls = imageUrls.concat(imageUrls.slice(0, count - imageUrls.length));
